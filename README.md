@@ -142,6 +142,25 @@ Root cause:
 
 Rule: numbers/boolean use `==`, String text use `.equals()`. `=` assign, `==` compare reference, `.equals()` compare String value.
 
+Why `if (status = "ACTIVE")` is wrong:
+- Single `=` is assigning, not checking. It puts `"ACTIVE"` into `status`. It does not ask "is status equal to ACTIVE?"
+- `if` needs a true/false answer. `status = "ACTIVE"` gives a String, not true/false, so Java gives a compile error.
+- `=` put value, `==` compare numbers, `.equals()` compare String text.
+
+Explanation of the correct line:
+
+```java
+if ("ACTIVE".equals(status)) {
+    System.out.println("Login allowed");
+}
+```
+
+- This line asks: is the text in `status` equal to "ACTIVE"?
+- `"ACTIVE"` is the fixed text.
+- `.equals(status)` compares it with the value in `status`.
+- If both text are same → true → login allowed. If different → false → login denied.
+- Writing `"ACTIVE".equals(status)` is also safe if `status` is null — no crash.
+
 ---
 
 ## Interview answer — How do you debug a production issue?
