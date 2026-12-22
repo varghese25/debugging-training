@@ -103,6 +103,45 @@ Root cause:
 
 Rule: OR = one is enough, AND = both needed.
 
+## Task 4 — Tue Dec 22, 2026 — String comparison (== vs .equals())
+
+Log (LoginService):
+
+```
+INFO    LoginService - Checking login for userId=2041
+DEBUG   LoginService - status=ACTIVE, expectedStatus=ACTIVE
+WARNING LoginService - Status values look the same, but the status check failed
+ERROR   LoginService - Login denied for userId=2041
+```
+
+Expected: login allowed, status is ACTIVE. Actual: login denied.
+
+Bug:
+
+```java
+if (status == "ACTIVE") {
+    System.out.println("Login allowed");
+}
+```
+
+My attempt: WARNING and DEBUG values correct, root cause "equality operator used" correct, but fix `if (status = "ACTIVE")` was wrong — single `=` is assignment (put a value), not comparison.
+
+Fix:
+
+```java
+if ("ACTIVE".equals(status)) {
+    System.out.println("Login allowed");
+}
+```
+
+Root cause:
+- What happened: Login denied for an ACTIVE user.
+- Why: `==` was used to compare a String. For String, `==` compares reference/address, not the text value.
+- Evidence from log: DEBUG status=ACTIVE, expectedStatus=ACTIVE. WARNING: values look the same, but the status check failed.
+- Fix: Use `"ACTIVE".equals(status)` — `.equals()` compares the text, and is safe if status is null.
+
+Rule: numbers/boolean use `==`, String text use `.equals()`. `=` assign, `==` compare reference, `.equals()` compare String value.
+
 ---
 
 ## Interview answer — How do you debug a production issue?
@@ -118,4 +157,4 @@ Rule: OR = one is enough, AND = both needed.
 
 ---
 
-*Updated: Mon Dec 21, 2026. New tasks are added daily around 11:00am America/Toronto.*
+*Updated: Tue Dec 22, 2026. New tasks are added daily around 11:00am America/Toronto.*
