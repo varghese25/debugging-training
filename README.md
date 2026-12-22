@@ -27,6 +27,17 @@ In a log line, the class / service comes before `-`, the message after it.
 
 Rule: log shows the truth, code gets the fix. DEBUG values are evidence — do not change them.
 
+## Important Notes
+
+4 traps from Tasks 1–4 — 2-minute revision:
+
+1. Loop boundary: `<` stops before, `<=` includes the last number.
+2. Null first: check `email != null` before `email.isEmpty()`. Skip that one customer, don't stop the batch.
+3. `&&` = both true. `||` = any one true.
+4. String text: use `.equals()`. Single `=` only assigns a value.
+
+Method: first WARNING → DEBUG values → What → Why → Evidence → Fix. Try 10 minutes yourself, then refer online for syntax if stuck — that is revision, not cheating.
+
 ---
 
 ## Task 1 — Sat Dec 19, 2026 — Off-by-one
