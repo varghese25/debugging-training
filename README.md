@@ -38,6 +38,14 @@ Rule: log shows the truth, code gets the fix. DEBUG values are evidence — do n
 
 Method: first WARNING → DEBUG values → What → Why → Evidence → Fix. Try 10 minutes yourself, then refer online for syntax if stuck — that is revision, not cheating.
 
+Root cause — where each part comes from (Task 6 example):
+- What → from WARNING / ERROR in the log: loop running longer, report timed out.
+- Evidence → from DEBUG values + code: `i=1, limit=3`, and no `i++` in the code.
+- Why → your own analysis after reading the log: `i++` is missing inside the loop, so `i` stays 1 and `i <= 3` is always true.
+- Fix → you write it: add `i++;` inside the loop.
+
+Simple: log gives What and Evidence. You write Why and Fix. Make the Why line specific — name the exact cause, not only the result.
+
 ---
 
 ## Task 1 — Sat Dec 19, 2026 — Off-by-one
