@@ -180,6 +180,46 @@ if ("ACTIVE".equals(status)) {
 - If both text are same → true → login allowed. If different → false → login denied.
 - Writing `"ACTIVE".equals(status)` is also safe if `status` is null — no crash.
 
+## Task 7 — Fri Dec 25, 2026 — Integer division
+
+Log (BillingService):
+
+```
+INFO    BillingService - Calculating discount for invoice id=2041
+DEBUG   BillingService - total=1000, discountPercent=10, discountRate=0.0, discount=0.0
+WARNING BillingService - Discount is 0, but discountPercent is 10
+ERROR   BillingService - Discount not applied, payable amount is still 1000
+```
+
+Expected: discount = 100, payable = 900. Actual: discount = 0, payable = 1000.
+
+Bug:
+
+```java
+int total = 1000;
+int discountPercent = 10;
+double discountRate = discountPercent / 100;
+double discount = total * discountRate;
+```
+
+My attempt: WARNING, DEBUG values, What and Evidence correct. Why was too general ("payable is not properly calculated"). Fix idea close — `100.0` is needed, in the discountRate line.
+
+Fix:
+
+```java
+double discountRate = discountPercent / 100.0; // 0.1
+double discount = total * discountRate;         // 100
+double payable = total - discount;              // 900
+```
+
+Root cause:
+- What: Discount is 0, but discountPercent is 10.
+- Why: `discountPercent` and `100` are both `int`, so `10 / 100 = 0` in Java. Decimal part is lost, so `discountRate` becomes `0.0`.
+- Evidence: DEBUG total=1000, discountPercent=10, discountRate=0.0, discount=0.0.
+- Fix: Divide by `100.0` for decimal division.
+
+Rule: int / int = int — decimal lost. Use `100.0` for decimal division.
+
 ---
 
 ## Interview answer — How do you debug a production issue?
